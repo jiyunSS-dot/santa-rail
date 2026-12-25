@@ -76,6 +76,8 @@ button:disabled{opacity:.45;cursor:default}
 #ncode{font-size:46px;line-height:1;letter-spacing:.12em;color:var(--win);user-select:all}
 #nls{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 #nls li{background:#ffffff1c;border-radius:12px;padding:6px 10px;display:grid;line-height:1.2}#nls b{font-weight:400;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nls span{font-size:14px;opacity:.85}#nls li.me{background:var(--red)}#nls li.mt{opacity:.6;place-content:center;font-size:15px}
+#nls button{margin-top:5px;min-height:40px;padding:2px 8px;border-radius:10px;background:#ffffff2b;font-size:15px}
+#nfix{margin-top:12px;font-size:15px}#nfx{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:3px}#nfx span{display:flex;gap:4px}#net button:disabled{opacity:.55}
 #nmsg{margin-top:10px;color:#ffe9a8;min-height:1.4em}
 #net a{color:var(--win)}
 #go{min-height:60px;padding:0 44px;border-radius:20px;background:var(--win);color:#3b0815;font-size:26px;box-shadow:0 6px 0 #0006}
@@ -104,8 +106,9 @@ kbd{font:inherit;background:#fff;color:#3b0815;border-radius:7px;padding:1px 8px
  <div class="hd"><h1>산타 레일 레이싱</h1><div class="seg" id="mode"><button data-v="1">혼자</button><button data-v="2">한 키보드 둘이서</button><button data-v="3">참가코드로 함께</button></div></div>
  <div id="net" hidden>
   <div id="nin" hidden><p>참가코드 경주는 아래 웹주소에서 열립니다. 로그인 없이 링크만 있으면 됩니다.<br><a href="https://jiyunss-dot.github.io/santa-rail/" target="_blank" rel="noopener">jiyunss-dot.github.io/santa-rail</a></p></div>
-  <div id="nout" class="ln" hidden><label>내 이름<input id="nick" maxlength="8" autocomplete="off" placeholder="8자까지"></label><button id="nmk" class="go">방 만들기</button><label>받은 참가코드<input id="ncd" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="5자리"></label><button id="njn" class="go">참가</button></div>
-  <div id="nrm" hidden><div class="ln"><label>참가코드<span id="ncode"></span></label><button id="ncp" class="go">초대 링크 복사</button><button id="nfl"></button><button id="nlv">방 나가기</button></div><ul id="nls"></ul></div>
+  <div id="nout" class="ln" hidden><label>내 이름<input id="nick" maxlength="8" autocomplete="off" placeholder="8자까지"></label><button id="nmk" class="go">방 만들기</button><label>받은 참가코드<input id="ncd" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="5자리"></label><button id="njn" class="go">참가</button><button id="ntry" class="go" hidden></button></div>
+  <div id="nfix" class="ln" hidden><div>고정한 방<div id="nfx"></div></div></div>
+  <div id="nrm" hidden><div class="ln"><label>참가코드<span id="ncode"></span></label><button id="ncp" class="go">초대 링크 복사</button><button id="nkp"></button><button id="nch">코드 바꾸기</button><button id="nfl"></button><button id="nlv">방 나가기</button></div><ul id="nls"></ul></div>
   <p id="nmsg" role="status"></p></div>
  <div class="hd"><h2>노선</h2><div class="seg"><button id="rnd">랜덤으로 고르기</button></div></div><div id="trk"></div><p class="note" id="trs"></p>
  <div class="hd"><h2>기관사와 펫</h2><div class="seg" id="who" hidden><button data-v="0">1P 고르기</button><button data-v="1">2P 고르기</button></div></div><div class="chs" id="chs"></div><div class="chs" id="pts"></div>
@@ -118,6 +121,6 @@ kbd{font:inherit;background:#fff;color:#3b0815;border-radius:7px;padding:1px 8px
 <div id="pause" hidden><div class="card"><h2>정차 중</h2><div class="seg"><button id="res" aria-pressed="true">계속 달리기</button><button id="quit">그만두기</button></div></div></div>
 <div id="lostb" class="ov" hidden><div class="card"><h2>화면이 멈췄습니다</h2><p>이 기기의 그래픽 메모리가 모자랍니다. 더 가벼운 화질로 다시 엽니다.</p><div class="seg"><button id="losto" aria-pressed="true">가볍게 다시 열기</button></div></div></div>
 <div id="touch" hidden><button data-k="L" style="left:16px">◀</button><button data-k="R" style="left:102px">▶</button><button data-k="D" style="right:102px;font-size:17px">드리프트</button><button data-k="I" style="right:16px;background:#ffd76acc;color:#3b0815">아이템</button></div>
-<script type="importmap">{"imports":{"./engine.js": "./engine.js?v=1226h", "./world.js": "./world.js?v=1226h", "./maps.js": "./maps.js?v=1226h", "./maps3.js": "./maps3.js?v=1226h", "./maps2.js": "./maps2.js?v=1226h", "./campusdata.js": "./campusdata.js?v=1226h", "./handata.js": "./handata.js?v=1226h", "./chars.js": "./chars.js?v=1226h", "./pets.js": "./pets.js?v=1226h", "./props.js": "./props.js?v=1226h", "./audio.js": "./audio.js?v=1226h", "./net.js": "./net.js?v=1226h", "./cast.js": "./cast.js?v=1226h","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=1226h"></script>
+<script type="importmap">{"imports":{"./engine.js": "./engine.js?v=1226i", "./world.js": "./world.js?v=1226i", "./maps.js": "./maps.js?v=1226i", "./maps3.js": "./maps3.js?v=1226i", "./maps2.js": "./maps2.js?v=1226i", "./campusdata.js": "./campusdata.js?v=1226i", "./handata.js": "./handata.js?v=1226i", "./chars.js": "./chars.js?v=1226i", "./pets.js": "./pets.js?v=1226i", "./props.js": "./props.js?v=1226i", "./audio.js": "./audio.js?v=1226i", "./net.js": "./net.js?v=1226i", "./cast.js": "./cast.js?v=1226i","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="game.js?v=1226i"></script>
 </body></html>
