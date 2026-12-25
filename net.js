@@ -1,5 +1,5 @@
 /* 참가코드 방: 브라우저끼리 직접 연결(WebRTC), 막히면 공개 중계 서버(MQTT)로 전달. 서버에 저장되는 것은 없다. */
-const Qs=new URLSearchParams(location.search),BR=Qs.get('broker')?[Qs.get('broker')]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
+const Qs=new URLSearchParams(location.search),BR=Qs.get('broker')?[Qs.get('broker')]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},MAX=10,now=()=>performance.now();
 const AB='23456789ABCDEFGHJKMNPQRSTUVWXYZ';export const mkCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>AB[v%AB.length]).join('');
 export const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
