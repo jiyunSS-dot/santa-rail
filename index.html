@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>산타 레일 레이싱</title>
-<meta name="claude:search" content="크리스마스 3D 철도 레이싱 게임. 산타, 사슴, 고양이, 강아지가 펫을 데리고 장난감 기관차로 달린다. 서울대, 서울시립대, 고려대, 광운대, 우송대, 서강대, 중앙대, 상명대 캠퍼스 윤곽을 딴 노선과 한강 강변도로, 독일 아우토반, 대왕 트리, 과자 마을 등 코스 15개. 아이템 13종, 펫 8종, 혼자·한 키보드 2인·참가코드 온라인 최대 10인.">
+<meta name="claude:search" content="크리스마스 3D 철도 레이싱 게임. 산타, 사슴, 고양이, 강아지가 펫을 데리고 장난감 기관차로 달린다. 서울대, 서울시립대, 고려대, 광운대, 우송대, 서강대, 중앙대, 상명대 캠퍼스 윤곽을 딴 노선과 한강 강변도로, 독일 아우토반, 바다로 뛰어드는 해저터널선과 심해 노선, 대왕 트리, 과자 마을 등 코스 17개. 아이템 13종, 펫 8종, 혼자·한 키보드 2인·참가코드 온라인 최대 10인.">
 <meta name="description" content="참가코드로 최대 10명이 함께 달리는 크리스마스 3D 철도 레이싱. 로그인이 필요 없습니다.">
 <meta property="og:title" content="산타 레일 레이싱"><meta property="og:description" content="참가코드로 최대 10명이 함께 달리는 크리스마스 3D 철도 레이싱">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -38,6 +38,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #trk h3{margin:8px 0 4px;font-size:16px;font-weight:400;opacity:.85}
 .trk button{border-radius:15px;padding:5px 6px 7px;background:#ffffff1f;display:grid;justify-items:center;align-content:start;text-align:center}
 .trk b{font-weight:400;font-size:16px;line-height:1.15}.trk span{font-size:14px;opacity:.88;line-height:1.2}
+@media(min-width:1001px){.trk:has(button:nth-child(9)){grid-template-columns:repeat(9,minmax(0,1fr))}.trk:has(button:nth-child(9)) button{padding:5px 2px 7px}.trk:has(button:nth-child(9)) b{font-size:15px}}
 .trk canvas{width:66px;height:55px}
 .trk button[aria-pressed=true]{background:var(--red)}
 .note{font-size:16px;margin-top:7px;min-height:1.4em;opacity:.95}
@@ -106,7 +107,7 @@ kbd{font:inherit;background:#fff;color:#3b0815;border-radius:7px;padding:1px 8px
   <div id="nout" class="ln" hidden><label>내 이름<input id="nick" maxlength="8" autocomplete="off" placeholder="8자까지"></label><button id="nmk" class="go">방 만들기</button><label>받은 참가코드<input id="ncd" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="5자리"></label><button id="njn" class="go">참가</button></div>
   <div id="nrm" hidden><div class="ln"><label>참가코드<span id="ncode"></span></label><button id="ncp" class="go">초대 링크 복사</button><button id="nfl"></button><button id="nlv">방 나가기</button></div><ul id="nls"></ul></div>
   <p id="nmsg" role="status"></p></div>
- <h2>노선</h2><div id="trk"></div><p class="note" id="trs"></p>
+ <div class="hd"><h2>노선</h2><div class="seg"><button id="rnd">랜덤으로 고르기</button></div></div><div id="trk"></div><p class="note" id="trs"></p>
  <div class="hd"><h2>기관사와 펫</h2><div class="seg" id="who" hidden><button data-v="0">1P 고르기</button><button data-v="1">2P 고르기</button></div></div><div class="chs" id="chs"></div><div class="chs" id="pts"></div>
  <div class="hd"><h2>능력치</h2><div class="seg" style="align-items:center"><span class="lg"><span><i></i>기관사</span><span><i class="pb"></i>펫 보너스</span></span><button id="cmo">전체 비교</button></div></div><div id="bars"></div><div id="sks"></div>
  <div class="foot"><button id="go">발차!</button><p id="keys"></p><div class="seg"><button id="snd" aria-pressed="true">소리 켬</button><select id="cc" aria-label="속도 등급"></select><select id="laps" aria-label="바퀴 수"></select><select id="lvl" aria-label="상대 난이도"></select><button id="gfx">화질</button></div></div>
@@ -117,6 +118,6 @@ kbd{font:inherit;background:#fff;color:#3b0815;border-radius:7px;padding:1px 8px
 <div id="pause" hidden><div class="card"><h2>정차 중</h2><div class="seg"><button id="res" aria-pressed="true">계속 달리기</button><button id="quit">그만두기</button></div></div></div>
 <div id="lostb" class="ov" hidden><div class="card"><h2>화면이 멈췄습니다</h2><p>이 기기의 그래픽 메모리가 모자랍니다. 더 가벼운 화질로 다시 엽니다.</p><div class="seg"><button id="losto" aria-pressed="true">가볍게 다시 열기</button></div></div></div>
 <div id="touch" hidden><button data-k="L" style="left:16px">◀</button><button data-k="R" style="left:102px">▶</button><button data-k="D" style="right:102px;font-size:17px">드리프트</button><button data-k="I" style="right:16px;background:#ffd76acc;color:#3b0815">아이템</button></div>
-<script type="importmap">{"imports":{"./engine.js": "./engine.js?v=1226f", "./world.js": "./world.js?v=1226f", "./maps.js": "./maps.js?v=1226f", "./maps2.js": "./maps2.js?v=1226f", "./campusdata.js": "./campusdata.js?v=1226f", "./handata.js": "./handata.js?v=1226f", "./chars.js": "./chars.js?v=1226f", "./pets.js": "./pets.js?v=1226f", "./props.js": "./props.js?v=1226f", "./audio.js": "./audio.js?v=1226f", "./net.js": "./net.js?v=1226f", "./cast.js": "./cast.js?v=1226f","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="game.js?v=1226f"></script>
+<script type="importmap">{"imports":{"./engine.js": "./engine.js?v=1226h", "./world.js": "./world.js?v=1226h", "./maps.js": "./maps.js?v=1226h", "./maps3.js": "./maps3.js?v=1226h", "./maps2.js": "./maps2.js?v=1226h", "./campusdata.js": "./campusdata.js?v=1226h", "./handata.js": "./handata.js?v=1226h", "./chars.js": "./chars.js?v=1226h", "./pets.js": "./pets.js?v=1226h", "./props.js": "./props.js?v=1226h", "./audio.js": "./audio.js?v=1226h", "./net.js": "./net.js?v=1226h", "./cast.js": "./cast.js?v=1226h","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="game.js?v=1226h"></script>
 </body></html>
