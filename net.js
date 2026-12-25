@@ -1,5 +1,5 @@
 /* 참가코드 방: 브라우저끼리 직접 연결(WebRTC), 막히면 공개 중계 서버(MQTT)로 전달. 서버에 저장되는 것은 없다. */
-const Qs=new URLSearchParams(location.search),BR=Qs.get('broker')?[Qs.get('broker')]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const Qs=new URLSearchParams(location.search),BR=Qs.get('broker')?[Qs.get('broker')]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]},MAX=10,now=()=>performance.now();
 const AB='23456789ABCDEFGHJKMNPQRSTUVWXYZ';export const mkCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>AB[v%AB.length]).join('');
 export const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
@@ -7,13 +7,15 @@ const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>(v%36).toSt
 const lib=()=>window.mqtt?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/mqtt.min.js';s.onload=ok;s.onerror=()=>no(Error('lib'));document.head.append(s)});
 export const N={MAX,on:false,code:'',id:'',st:{},peers:new Map(),cl:[],n:0,sid:0,seen:new Set(),onChange(){},onData(){},
  /* 접속: create=true면 새 방, 아니면 있는 방에 들어간다 */
- async open(code,create,st){N.close();await lib();N.id=id();N.code=code;N.st={...st,j:Date.now(),h:create?1:0};N.peers.clear();N.seen.clear();N.n=0;N.on=true;const base=`santarail2/${code}/`,me=base+N.id;let up=0;
+ async open(code,create,st){N.close();await lib();N.id=id();N.code=code;N.st={...st,j:Date.now(),h:create?1:0};N.peers.clear();N.seen.clear();N.n=0;N.on=true;const base=`santarail3/${code}/`,me=base+N.id;let up=0;
   const tries=BR.map(u=>new Promise(res=>{let c;try{c=mqtt.connect(u,{clientId:'sr_'+N.id+id(),clean:true,keepalive:20,connectTimeout:15000,reconnectPeriod:2500,will:{topic:me,payload:JSON.stringify({t:'b'}),qos:0,retain:false}})}catch(e){return res(false)}N.cl.push(c);c.on('connect',()=>c.subscribe(base+'+',{qos:0},e=>{if(!e){up++;N.raw({t:'q'});N.push(true)}res(!e)}));c.on('message',(tp,b)=>{const f=tp.slice(base.length);if(f!==N.id)try{N.recv(f,JSON.parse(b.toString()),false)}catch(e){}});c.on('error',()=>{});setTimeout(()=>res(false),16000)}));
   if(!await Promise.any(tries.map(p=>p.then(v=>v||Promise.reject()))).then(()=>true,()=>false)){N.close();throw Error('net')}
   if(!create){const t0=now();while(now()-t0<9000&&!N.peers.size)await new Promise(r=>setTimeout(r,120));await new Promise(r=>setTimeout(r,500));if(!N.on)throw Error('net');if(!N.peers.size){N.close();throw Error('none')}if([...N.peers.values()].filter(p=>p.st.j<N.st.j).length>=MAX){N.close();throw Error('full')}}
-  N.tm=setInterval(()=>{const t=now();for(const[k,p]of N.peers)if(t-p.at>14000)N.drop(k);if(t-(N.lp||0)>1500)N.push(true)},700);N.onChange()},
+  N.tk=now();N.tm=setInterval(()=>{const t=now();if(t-N.tk>4000)N.wake(t-N.tk);N.tk=t;for(const[k,p]of N.peers)if(t-p.at>14000)N.drop(k);if(t-(N.lp||0)>1500)N.push(true)},700);N.onChange()},
  close(){if(N.on)N.raw({t:'b'});N.on=false;clearInterval(N.tm);for(const p of N.peers.values())p.pc?.close();N.peers.clear();const c=N.cl;N.cl=[];setTimeout(()=>c.forEach(q=>q.end(true)),150)},
- raw(o){o.i=++N.sid;const s=JSON.stringify(o),t=`santarail2/${N.code}/${N.id}`;for(const c of N.cl)if(c.connected)c.publish(t,s,{qos:0})},
+ /* 화면이 꺼졌다 켜졌을 때: 그동안 못 들은 것으로 남을 내보내지 않고, 오래됐으면 연결을 새로 맺는다 */
+ wake(gap){const t=now();N.tk=t;for(const p of N.peers.values()){p.at=t;if(gap>9000&&p.pc){p.pc.onconnectionstatechange=null;p.pc.close();p.pc=p.dc=null}}for(const c of N.cl)if(!c.connected)try{c.reconnect()}catch(e){}N.raw({t:'q'});N.push(true);if(gap>9000)setTimeout(()=>{if(N.on)for(const p of N.peers.values())N.rtc(p)},1500);N.onWake?.(gap)},
+ raw(o){o.i=++N.sid;const s=JSON.stringify(o),t=`santarail3/${N.code}/${N.id}`;for(const c of N.cl)if(c.connected)c.publish(t,s,{qos:0})},
  set(p){Object.assign(N.st,p);N.push(true)},
  /* 내 상태 보내기: 직접 연결된 사람에게는 매번, 나머지는 중계로 초당 9번까지 */
  push(all){if(!N.on)return;const o={t:'p',n:++N.n,s:N.st},t=now();let far=0;const s=JSON.stringify(o);for(const p of N.peers.values()){if(p.dc?.readyState==='open'){if(p.dc.bufferedAmount<60000)p.dc.send(s)}else far=1}N.lp=t;if((all&&t-(N.lm||0)>(far?0:1400))||(far&&t-(N.lm||0)>110)){N.lm=t;N.raw(o)}},

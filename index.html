@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>산타 레일 레이싱</title>
-<meta name="claude:search" content="크리스마스 3D 철도 레이싱 게임. 산타, 사슴, 고양이, 강아지가 펫을 데리고 장난감 기관차로 달린다. 서울대, 서울시립대, 고려대, 광운대, 우송대 캠퍼스 윤곽을 딴 노선과 대왕 트리, 과자 마을 등 코스 10개. 아이템 11종, 펫 8종, 혼자·한 키보드 2인·참가코드 온라인 최대 10인.">
+<meta name="claude:search" content="크리스마스 3D 철도 레이싱 게임. 산타, 사슴, 고양이, 강아지가 펫을 데리고 장난감 기관차로 달린다. 서울대, 서울시립대, 고려대, 광운대, 우송대, 서강대, 중앙대, 상명대 캠퍼스 윤곽을 딴 노선과 한강 강변도로, 독일 아우토반, 대왕 트리, 과자 마을 등 코스 15개. 아이템 12종, 펫 8종, 혼자·한 키보드 2인·참가코드 온라인 최대 10인.">
 <meta name="description" content="참가코드로 최대 10명이 함께 달리는 크리스마스 3D 철도 레이싱. 로그인이 필요 없습니다.">
 <meta property="og:title" content="산타 레일 레이싱"><meta property="og:description" content="참가코드로 최대 10명이 함께 달리는 크리스마스 3D 철도 레이싱">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -34,15 +34,31 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{min-height:46px;padding:4px 20px;border-radius:14px;background:#ffffff24}
 .seg button[aria-pressed=true]{background:#fff;color:var(--red)}
-.trk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.trk button{border-radius:16px;padding:6px 8px 7px;background:#ffffff1f;display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 8px;align-items:center;text-align:left}
-.trk b{font-weight:400;font-size:17px;line-height:1.15;align-self:end}.trk span{font-size:14px;grid-column:2;opacity:.85;align-self:start}
-.trk canvas{grid-row:1/3;width:58px;height:48px}
+.trk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+#trk h3{margin:8px 0 4px;font-size:16px;font-weight:400;opacity:.85}
+.trk button{border-radius:15px;padding:5px 6px 7px;background:#ffffff1f;display:grid;justify-items:center;align-content:start;text-align:center}
+.trk b{font-weight:400;font-size:16px;line-height:1.15}.trk span{font-size:14px;opacity:.88;line-height:1.2}
+.trk canvas{width:66px;height:55px}
 .trk button[aria-pressed=true]{background:var(--red)}
 .note{font-size:16px;margin-top:7px;min-height:1.4em;opacity:.95}
 .chs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}.chs+.chs{margin-top:7px}
 .chs button{border-radius:15px;background:#ffffff1f;padding:4px 3px 6px;position:relative;text-align:center;font-size:15px;line-height:1.15}
 .chs canvas{width:100%;aspect-ratio:1;display:block}#pts canvas{width:78%;margin:auto}
+.chs button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.chs small{display:block;font-size:13px;line-height:1.2;margin-top:3px;opacity:.95}.chs small b{display:block;font-weight:400;color:#ffe08a}
+#bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bx{background:#ffffff17;border-radius:14px;padding:7px 12px 9px}.bx>b{font-weight:400;font-size:15px}
+.bx>div{display:flex;gap:6px;align-items:center}.bx em{flex:none}
+.bx span,#cmb td span{font-size:17px;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex:none;gap:2px;height:14px;border-left:1px solid #ffffff66}.bar i{display:block;height:100%;background:#d98a14;border-radius:0}.bar i:last-child{border-radius:0 4px 4px 0}.bar i.pb{background:#2f9fd8}
+em.w0,em.w1{font-style:normal;font-size:14px;color:#fff;border-radius:6px;padding:0 5px;background:var(--red);justify-self:start}em.w1{background:#1f7fe0}
+.lg{display:inline-flex;gap:14px;font-size:15px;align-items:center}.lg i{display:inline-block;width:14px;height:12px;border-radius:0 3px 3px 0;background:#d98a14;margin-right:5px;vertical-align:-1px}.lg i.pb{background:#2f9fd8}
+#sks p{font-size:15px;margin-top:7px;line-height:1.35}#sks b{font-weight:400;color:#ffe08a}
+#cmp{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:14px;background:#1a0826b8;overflow:auto}#cmp[hidden]{display:none}
+#cmp>div{background:#3a2149;border-radius:24px;padding:16px 20px 18px;width:min(1120px,100%);max-height:100%;overflow:auto}
+#cmp h2{font-size:26px}#cmp .hd{margin-bottom:8px}#cmp table{border-collapse:collapse;width:100%;min-width:820px}
+#cmp th,#cmp td{padding:4px 8px;font-weight:400;text-align:left;vertical-align:middle}#cmh th{border-bottom:1px solid #ffffff44;font-size:15px}#cmh button,#cmb th button{background:none;padding:6px 0;min-height:32px;text-align:left}#cmh button:hover{color:#ffe08a}
+#cmb tr{cursor:pointer;border-bottom:1px solid #ffffff1c}#cmb tr:hover{background:#ffffff12}#cmb tr.on{background:#e2264d66}#cmb th{white-space:nowrap;font-size:17px}
+#cmb td>div{display:flex;gap:6px;align-items:center;min-width:84px}#cmb td.sk{font-size:14px;line-height:1.3;width:31%}#cmb td.sk b{font-weight:400;color:#ffe08a}
 .chs button.p1{background:var(--red)}.chs button.p2{background:#1f7fe0}
 .chs em{position:absolute;top:5px;left:7px;font-style:normal;font-size:15px;z-index:1;text-shadow:0 1px 3px #000a}
 button:disabled{opacity:.45;cursor:default}
@@ -64,9 +80,11 @@ button:disabled{opacity:.45;cursor:default}
 #go{min-height:60px;padding:0 44px;border-radius:20px;background:var(--win);color:#3b0815;font-size:26px;box-shadow:0 6px 0 #0006}
 #go:disabled{background:#ffffff40;color:#fff;font-size:20px;box-shadow:none}#go:active{transform:translateY(4px);box-shadow:0 2px 0 #0006}
 .foot{position:sticky;bottom:-1px;z-index:2;background:linear-gradient(#2a0f3a00,#2a0f3af2 22%);padding:16px 0 10px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:4px}
-.foot p{flex:1 1 380px;font-size:16px;max-width:46em}
+.foot select{max-width:14.5em;font:inherit;color:#fff;background:#ffffff24;border:0;border-radius:14px;min-height:46px;padding:4px 14px;cursor:pointer}.foot select option{background:#2a0f3a;color:#fff}
+.foot p{flex:1 1 270px;font-size:16px;max-width:46em}
 kbd{font:inherit;background:#fff;color:#3b0815;border-radius:7px;padding:1px 8px}
-#end,#pause{position:fixed;inset:0;display:grid;place-items:center;z-index:6;padding:16px;overflow:auto;background:#2a0f3a80}
+#lostb[hidden]{display:none}#lostb{z-index:20!important}.tip{background:#fff;color:#3b0815;border-radius:14px;padding:10px 14px;margin-bottom:12px!important;font-size:16px}.tip[hidden]{display:none}.tip button{background:var(--red);color:#fff;border-radius:10px;padding:6px 14px;min-height:40px}
+#end,#pause,#lostb{position:fixed;inset:0;display:grid;place-items:center;z-index:6;padding:16px;overflow:auto;background:#2a0f3a80}
 .card{background:#2a0f3af0;border-radius:26px;padding:22px 28px;width:min(560px,100%);text-align:center}
 .card h2{font-size:clamp(30px,5vw,46px);line-height:1.1;color:var(--win)}
 .card ol{list-style:none;margin:14px 0;padding:0;text-align:left}
@@ -75,24 +93,30 @@ kbd{font:inherit;background:#fff;color:#3b0815;border-radius:7px;padding:1px 8px
 .card .seg{justify-content:center;margin-top:16px}
 #touch button{position:fixed;bottom:18px;width:74px;height:74px;border-radius:50%;background:#ffffff38;font-size:20px;z-index:4;backdrop-filter:blur(3px)}
 #touch button:active{background:#ffffff80}
-@media(max-width:900px){.trk{grid-template-columns:repeat(2,minmax(0,1fr))}.chs{grid-template-columns:repeat(5,minmax(0,1fr))}#nls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.trk{grid-template-columns:repeat(4,minmax(0,1fr))}#bars{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}@media(max-width:900px){.chs{grid-template-columns:repeat(5,minmax(0,1fr))}#nls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.foot{padding:14px 0 6px;gap:8px}.foot p{display:none}#go{min-height:50px;font-size:22px;padding:0 26px;flex:1 1 100%}.foot .seg{gap:6px;width:100%}.foot .seg button,.foot select{min-height:44px;padding:4px 9px;font-size:15px;border-radius:12px}.foot select{flex:1 1 auto}#lvl{max-width:none!important}.trk span{font-size:13px}}
+@media(max-height:520px){.foot{padding:10px 0 6px;gap:8px 12px}.foot p{display:none}#go{min-height:48px;font-size:22px;padding:0 28px}.foot .seg button{min-height:44px;padding:4px 14px}#menu h1{font-size:30px}}
 .src{font-size:14px;opacity:.75;margin-top:14px}
 </style>
 <div id="menu" hidden><div>
+ <p id="inap" class="tip" hidden>앱 안에서 열린 화면이라 끊길 수 있습니다. 크롬이나 사파리로 열어 주세요. <button id="inapo">바깥 브라우저로 열기</button></p>
  <div class="hd"><h1>산타 레일 레이싱</h1><div class="seg" id="mode"><button data-v="1">혼자</button><button data-v="2">한 키보드 둘이서</button><button data-v="3">참가코드로 함께</button></div></div>
  <div id="net" hidden>
-  <div id="nin" hidden><p>참가코드 경주는 별도 웹주소에서 열립니다. 로그인 없이 링크만 있으면 되고, 지금 주소를 준비하고 있습니다.</p></div>
+  <div id="nin" hidden><p>참가코드 경주는 아래 웹주소에서 열립니다. 로그인 없이 링크만 있으면 됩니다.<br><a href="https://jiyunss-dot.github.io/santa-rail/" target="_blank" rel="noopener">jiyunss-dot.github.io/santa-rail</a></p></div>
   <div id="nout" class="ln" hidden><label>내 이름<input id="nick" maxlength="8" autocomplete="off" placeholder="8자까지"></label><button id="nmk" class="go">방 만들기</button><label>받은 참가코드<input id="ncd" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="5자리"></label><button id="njn" class="go">참가</button></div>
   <div id="nrm" hidden><div class="ln"><label>참가코드<span id="ncode"></span></label><button id="ncp" class="go">초대 링크 복사</button><button id="nfl"></button><button id="nlv">방 나가기</button></div><ul id="nls"></ul></div>
   <p id="nmsg" role="status"></p></div>
- <h2>노선</h2><div class="trk" id="trk"></div><p class="note" id="trs"></p>
- <div class="hd"><h2>기관사와 펫</h2><div class="seg" id="who" hidden><button data-v="0">1P 고르기</button><button data-v="1">2P 고르기</button></div></div><div class="chs" id="chs"></div><div class="chs" id="pts"></div><p class="note" id="cht"></p>
- <div class="foot"><button id="go">발차!</button><p id="keys"></p><div class="seg"><button id="snd" aria-pressed="true">소리 켬</button><button id="lvl">상대 보통</button></div></div>
+ <h2>노선</h2><div id="trk"></div><p class="note" id="trs"></p>
+ <div class="hd"><h2>기관사와 펫</h2><div class="seg" id="who" hidden><button data-v="0">1P 고르기</button><button data-v="1">2P 고르기</button></div></div><div class="chs" id="chs"></div><div class="chs" id="pts"></div>
+ <div class="hd"><h2>능력치</h2><div class="seg" style="align-items:center"><span class="lg"><span><i></i>기관사</span><span><i class="pb"></i>펫 보너스</span></span><button id="cmo">전체 비교</button></div></div><div id="bars"></div><div id="sks"></div>
+ <div class="foot"><button id="go">발차!</button><p id="keys"></p><div class="seg"><button id="snd" aria-pressed="true">소리 켬</button><select id="cc" aria-label="속도 등급"></select><select id="laps" aria-label="바퀴 수"></select><select id="lvl" aria-label="상대 난이도"></select><button id="gfx">화질</button></div></div>
  <p class="src">캠퍼스 윤곽과 건물 배치: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap contributors</a>. 각 대학과 관련 없는 팬 게임입니다.</p>
 </div></div>
+<div id="cmp" role="dialog" aria-modal="true" aria-label="능력치 비교" hidden><div><div class="hd"><h2>능력치 비교</h2><div class="seg"><span id="cmt" class="seg"><button data-v="0">기관사</button><button data-v="1">펫 보너스</button></span><button id="cmx">닫기</button></div></div><p class="note" style="margin:0 0 6px">항목 이름을 누르면 높은 순으로 정렬하고, 줄을 누르면 바로 고릅니다.</p><table><thead id="cmh"></thead><tbody id="cmb"></tbody></table></div></div>
 <div id="end" hidden><div class="card"><h2 id="et"></h2><p id="es"></p><ol id="el"></ol><div class="seg"><button id="again" aria-pressed="true">한 판 더</button><button id="home">노선 다시 고르기</button></div></div></div>
 <div id="pause" hidden><div class="card"><h2>정차 중</h2><div class="seg"><button id="res" aria-pressed="true">계속 달리기</button><button id="quit">그만두기</button></div></div></div>
-<div id="touch" hidden><button data-k="L" style="left:16px">◀</button><button data-k="R" style="left:102px">▶</button><button data-k="D" style="right:102px">기울</button><button data-k="I" style="right:16px;background:#ffd76acc;color:#3b0815">아이템</button></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="game.js"></script>
+<div id="lostb" class="ov" hidden><div class="card"><h2>화면이 멈췄습니다</h2><p>이 기기의 그래픽 메모리가 모자랍니다. 더 가벼운 화질로 다시 엽니다.</p><div class="seg"><button id="losto" aria-pressed="true">가볍게 다시 열기</button></div></div></div>
+<div id="touch" hidden><button data-k="L" style="left:16px">◀</button><button data-k="R" style="left:102px">▶</button><button data-k="D" style="right:102px;font-size:17px">드리프트</button><button data-k="I" style="right:16px;background:#ffd76acc;color:#3b0815">아이템</button></div>
+<script type="importmap">{"imports":{"./engine.js": "./engine.js?v=1226c", "./world.js": "./world.js?v=1226c", "./maps.js": "./maps.js?v=1226c", "./maps2.js": "./maps2.js?v=1226c", "./campusdata.js": "./campusdata.js?v=1226c", "./handata.js": "./handata.js?v=1226c", "./chars.js": "./chars.js?v=1226c", "./pets.js": "./pets.js?v=1226c", "./props.js": "./props.js?v=1226c", "./audio.js": "./audio.js?v=1226c", "./net.js": "./net.js?v=1226c", "./cast.js": "./cast.js?v=1226c","three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="game.js?v=1226c"></script>
 </body></html>

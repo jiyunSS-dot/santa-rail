@@ -1,4 +1,4 @@
-import {T,V,C,cl,mix,ss,TAU,R,sr,M,mat,Bld,Buf,TR,mesh,S,tube,el,cap,sym,sdf,surf,grad,sculpt,fur,curls,inst} from './engine.js';
+import {T,V,C,cl,mix,ss,TAU,R,sr,M,mat,Bld,Buf,TR,mesh,S,tube,el,cap,sym,sdf,surf,grad,sculpt,fur,curls,inst,LITE} from './engine.js';
 const paint=(base,L)=>{const b=C(base),P=L.map(q=>({...q,k:C(q.col)}));return(p,n)=>{const c=b.clone();for(const q of P){let w;if(q.fn)w=q.fn(p,n);else{const r=q.r,d=Math.min(Math.hypot((p[0]-q.c[0])/r[0],(p[1]-q.c[1])/r[1],(p[2]-q.c[2])/r[2]),q.s?Math.hypot((p[0]+q.c[0])/r[0],(p[1]-q.c[1])/r[1],(p[2]-q.c[2])/r[2]):9);w=1-ss(1-(q.f??.35),1,d)}c.lerp(q.k,w*(q.a??1))}return c}};
 const sp=(x,y,z,r,col,o={})=>({c:[x,y,z],r:Array.isArray(r)?r:[r,r,r],col,s:x!==0,...o});
 const eyeM={};const eyeMat=i=>eyeM[i]??=i[0]==='!'?mat({iris:i.slice(1),spec:1.7,sheen:0,def:{EYE:1}}):mat({iris:i,gloss:0,spec:i[0]==='!'?1.6:.8,sheen:0,def:{EYE:1}});
@@ -15,9 +15,9 @@ const eyeUnit=(iris,s,ll)=>{const g=new T.Group();g.add(mesh(lens,eyeMat(iris),f
 export function rig(o){
  o.eye={...o.eye,r:o.eye.r*.7,x:o.eye.x*.95};
  const root=new T.Group(),hip=new T.Group();root.add(hip);hip.position.y=o.leg;const ch={root,hip,o,legs:[],ears:[],eyes:[],arcs:[],parts:{}};
- const hairs=g=>{const q=mesh(g,M.fur,false);q.isHair=1;q.n=g.index.count;return q};
+ const hairs=g=>{g.userData.m=1;const q=mesh(g,M.fur,false);q.isHair=1;q.n=g.index.count;return q};
  ch.lod=k=>root.traverse(q=>{if(q.isHair)q.geometry.setDrawRange(0,Math.floor(q.n*k/9)*9)});
- const skin=(par,pr,k,pt,n,fo)=>{const g=sculpt(pr,k,pt,n);const m=mesh(g,M.furB);par.add(m);if(fo.curl){m.add(mesh(curls(g,fo.n,fo.w),M.fur));m.add(hairs(fur(g,fo.n*7,fo.w*2,.007,V(0,0,0),0,.9,.95,1.08)))}else m.add(hairs(fur(g,fo.n*2.3,fo.L,(fo.w||.011)*.74,fo.comb||V(0,-1,-.3),fo.lay??.5,fo.jit??.24,fo.dark??.84,fo.lite??1.1)));return m};
+ const skin=(par,pr,k,pt,n,fo)=>{const g=sculpt(pr,k,pt,Math.round(n*(LITE.on?(o.pet?.42:[1,.68,.56][LITE.on]):1)));g.userData.m=1;const m=mesh(g,M.furB);par.add(m);if(fo.curl){m.add(mesh(curls(g,fo.n,fo.w),M.fur));m.add(hairs(fur(g,fo.n*7,fo.w*2,.007,V(0,0,0),0,.9,.95,1.08)))}else m.add(hairs(fur(g,fo.n*2.3,fo.L,(fo.w||.011)*.74,fo.comb||V(0,-1,-.3),fo.lay??.5,fo.jit??.24,fo.dark??.84,fo.lite??1.1)));return m};
  ch.skin=skin;
  if(o.body)ch.body=skin(hip,o.body,o.bk||.12,paint(o.col,o.bpt||[]),o.bn||38,{L:o.L,n:o.nb||7000,...o.f,...o.bf});
  const nk=ch.neck=new T.Group();nk.position.set(...o.at);hip.add(nk);const hd=ch.head=new T.Group();nk.add(hd);
