@@ -1,6 +1,6 @@
 /* 펫: 작은 날썰매를 타고 기관차 옆을 따라온다 */
 import {LITE,T,V,C,cl,mix,TAU,R,sr,M,Bld,mesh,S,tube,el,cap} from './engine.js';import {rig} from './chars.js';import {penguin} from './maps.js';import {starG,JW} from './props.js';
-export const PT={none:{n:'없음',d:'혼자가 편합니다'},rabbit:{n:'눈토끼',d:'출발 부스터를 무조건 성공'},penguin:{n:'아기 펭귄',d:'눈더미와 빙판에 안 미끄러짐'},snowman:{n:'꼬마 눈사람',d:'눈덩이를 두 번 던짐'},hedge:{n:'고슴도치',d:'방패가 1.6배 오래감'},squirrel:{n:'다람쥐',d:'옆 선로 상자도 주워 옴'},owl:{n:'부엉이',d:'비둘기·신호 장애가 절반'},cookie:{n:'진저쿠키',d:'부스터가 25% 길어짐'},bear:{n:'아기곰',d:'맞아도 40% 빨리 회복'}};
+export const PT={none:{n:'없음',d:'혼자가 편합니다'},rabbit:{n:'눈토끼',d:'선로를 바꿀 때 깡충 뛰어 장애물을 넘음'},penguin:{n:'아기 펭귄',d:'눈더미와 빙판에 안 미끄러짐'},snowman:{n:'꼬마 눈사람',d:'눈덩이를 두 번 던짐'},hedge:{n:'고슴도치',d:'방패가 1.6배 오래감'},squirrel:{n:'다람쥐',d:'옆 선로 상자도 주워 옴'},owl:{n:'부엉이',d:'비둘기·신호 장애가 절반'},cookie:{n:'진저쿠키',d:'부스터가 25% 길어짐'},bear:{n:'아기곰',d:'맞아도 40% 빨리 회복'}};
 export const PIDS=Object.keys(PT);
 const sp=(x,y,z,r,col,o={})=>({c:[x,y,z],r:Array.isArray(r)?r:[r,r,r],col,s:x!==0,...o}),sym=q=>[q,{...q,c:[-q.c[0],q.c[1],q.c[2]]}];
 const low={pet:1,nb:1500,nh:2600,bn:26};
