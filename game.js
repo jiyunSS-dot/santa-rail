@@ -291,11 +291,13 @@ function drawHud(pr,dt){const d=Math.min(LITE.on?1.5:2,devicePixelRatio||1);if(h
   H.restore()});
  if(n===2){H.fillStyle='#2a0f3a';H.fillRect(W/2-3,0,6,Hh)}
  const ms=Math.min(190,W*.2,Hh*.27);if(!mm){const c=document.createElement('canvas');c.width=c.height=Math.round(ms*d);mm={c,f:mini(c,c.width,c.height,'#fff',5*d),d,ms}}const mx=n===2?W/2-ms/2:W-ms-14,my=n===2?Hh-ms-8-(Hh*.0):12;H.globalAlpha=.92;H.drawImage(mm.c,mx,my,ms,ms);H.globalAlpha=1;for(const r of[...G.rk].reverse()){const[x,y]=mm.f(r.fr.p);circ(mx+x/mm.d,my+y/mm.d,r.hu>=0?9:6,'#2a0f3a');circ(mx+x/mm.d,my+y/mm.d,r.hu>=0?7:4.5,r.hu===0?'#ff4060':r.hu===1?'#3fa0ff':CH[r.id].c[0])}
+ /* 지금 지나는 지역: 녹색 표지판 */
+ {const Zn=tr.def.zones,r=G.P[0];if(Zn&&!r.fin&&G.cd<=0){const u=((r.s/tr.L)%1+1)%1;let q=null,b=-1,m=null,e=-1;for(const z of Zn){if(z[0]<=u&&z[0]>b){b=z[0];q=z}if(z[0]>e){e=z[0];m=z}}q=q||m;if(G.zn!==q[1]){G.zn=q[1];G.zt=G.t}const k=1+.55*(1-ss(.9,1.5,G.t-G.zt))*ss(0,.15,G.t-G.zt),z=cl(ms/8,15,21)*k;H.font=z+'px Jua,sans-serif';const w=H.measureText(q[1]).width+z*1.3,h=z*1.62,X=n===2?W/2-w/2:W-14-w,Y=n===2?my-h-6:my+ms+6;pill(X-3,Y-3,w+6,h+6,h*.34,'#fff');pill(X,Y,w,h,h*.28,'#138a5a');txt(q[1],X+w/2,Y+h*.72,z,'#fff','center',null)}}
  if(G.hold)txt('친구들이 도착하기를 기다리는 중',W/2,Hh*.42,Math.min(34,W*.04),'#ffe9c0');
  if(!G.hold&&(G.cd>0||G.time<.9)){const s=Math.min(W,Hh)*.095,a=Math.ceil(G.cd);pill(W/2-s*1.75,Hh*.2,s*3.5,s*1.2,s*.3,'#1b1030');for(let k=0;k<3;k++)circ(W/2+(k-1)*s*1.08,Hh*.2+s*.6,s*.42,G.cd<=0?'#2fe38f':a<=3-k?'#ff2f45':'#4a2a3a');if(G.cd>0&&G.cd<1.6){const cx=W/2,cy=Hh*.2+s*.6,ok=G.cd<=.2;H.lineWidth=Math.max(3,s*.09);H.strokeStyle=ok?'#8dffbe':'#ffd76a';const e=G.cd/1.6*s*2.6;H.beginPath();H.roundRect(cx-s*1.75-e,cy-s*.6-e,s*3.5+e*2,s*1.2+e*2,s*.3+e*.5);H.stroke()}txt(G.cd<=0?'발차!':a>3?'출발 준비':a,W/2,Hh*.2+s*2.15,s*.95,G.cd<=0?'#8dffbe':'#fff');if(G.cd>0)txt('고리가 불빛에 겹치는 순간 '+(coarse?'드리프트 버튼을':'↑ 를')+' 누르면 출발 부스터',W/2,W<700?Hh*.4:Hh*.84,W<700?W*.038:Math.min(22,W*.026),'#ffe9c0')}}
 
 /* ---------- 메뉴 ---------- */
-const TB=()=>[...$('trk').querySelectorAll('button')],GRP=[['테마 노선',[0,1,2,13,14,8,9,15,16]],['캠퍼스 노선',[3,4,5,6,7,10,11,12]]],NEW=new Set([15,16]);
+const TB=()=>[...$('trk').querySelectorAll('button')],GRP=[['고속도로·순환도로',[17,18,19,20]],['테마 노선',[0,1,2,13,14,8,9,15,16]],['캠퍼스 노선',[3,4,5,6,7,10,11,12]]],NEW=new Set([17,18,19,20]);
 /* 능력치 막대: 기관사(주황)에 펫 보너스(파랑)를 이어 붙인다 */
 const bar=(a,b,mx)=>`<i class="bar" aria-hidden="true" style="width:calc((100% - 1.7em)*${(a+b)/mx})">${a?`<i style="flex:${a}"></i>`:''}${b?`<i class="pb" style="flex:${b}"></i>`:''}</i>`;
 const cmpView={pet:false,sort:-1};

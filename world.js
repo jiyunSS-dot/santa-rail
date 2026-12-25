@@ -1,6 +1,6 @@
 /* 선로, 배경, 기관차, 바람에 날리는 수염·목도리 */
 import {T,V,C,cl,mix,ss,TAU,R,sr,M,mat,Bld,Buf,TR,mesh,S,tube,el,cap,sculpt,fur,U,env,sky,snow,sparks,texM,LITE,slim} from './engine.js';
-import {MAPS} from './maps.js';import {MAPS2} from './maps2.js';import {MAPS3} from './maps3.js';import * as K from './chars.js';import * as Q from './props.js';
+import {MAPS} from './maps.js';import {MAPS2} from './maps2.js';import {MAPS3} from './maps3.js';import {MAPS4} from './maps4.js';import * as K from './chars.js';import * as Q from './props.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 export const LX=[-3.6,-1.2,1.2,3.6],BASE=40;
 const rb={},rbox=(x,y,z,r=.06)=>rb[[x,y,z,r]]??=new RoundedBoxGeometry(x,y,z,2,r);
@@ -30,7 +30,7 @@ export const DEF=[
  {id:'city',name:'한강 야경선',sub:'철교로 강을 두 번 건너고 빌딩 숲을 통과합니다.',lv:'보통',song:1,laps:3,pts:[[-58,7,-100],[0,7,-106],[58,9,-98],[104,14,-62],[114,16,0],[108,15,62],[72,12,108],[26,8,128],[-6,9,96],[-40,10,92],[-60,10,126],[-98,12,120],[-120,15,64],[-118,17,0],[-106,12,-58]],
   env:{L:[.4,.7,-.5],LC:['#ffd2c0',1.0],sky:['#6f86ff',.6],gnd:['#ff7fb8',.42],rim:['#7fd8ff',1.1],S0:['#ff6f8a',.55],S1:['#5a2aa0',.42],S2:['#0c1040',.42],fog:.0045,moon:[.4,.35,1],star:.9},tun:[[.44,.50]],col:['#22c6e8','#fff']},
  {id:'ice',name:'오로라 협곡선',sub:'360도 회전 구간과 얼음 동굴이 있습니다. 가장 빠르고 어렵습니다.',lv:'매운맛',song:2,laps:3,pts:[[0,4,-6],[0,4,40],[0,4,78],...loop(0,4,82,16,13),[13,4,86],[14,5,122],[40,13,168],[96,24,178],[142,34,142],[146,38,88],[122,30,44],[150,18,0],[140,10,-56],[92,10,-84],[44,20,-78],[18,16,-118],[-26,8,-108],[-34,5,-58],[-12,4,-34]],
-  env:{L:[.3,.75,-.45],LC:['#d8f0ff',1.2],sky:['#5fb0ff',.7],gnd:['#9a7bff',.45],rim:['#b8fff0',1.2],S0:['#5fc8d8',.5],S1:['#3a48b0',.42],S2:['#0a1240',.45],fog:.004,moon:[-.3,.5,1],aur:1.1,star:1.2},tun:[[.30,.36],[.70,.78]],col:['#5ff0d8','#e8fbff']},...MAPS,...MAPS2,...MAPS3];
+  env:{L:[.3,.75,-.45],LC:['#d8f0ff',1.2],sky:['#5fb0ff',.7],gnd:['#9a7bff',.45],rim:['#b8fff0',1.2],S0:['#5fc8d8',.5],S1:['#3a48b0',.42],S2:['#0a1240',.45],fog:.004,moon:[-.3,.5,1],aur:1.1,star:1.2},tun:[[.30,.36],[.70,.78]],col:['#5ff0d8','#e8fbff']},...MAPS,...MAPS2,...MAPS3,...MAPS4];
 
 export function build(def,sc){sr(def.id.length*77+5);const tr=new Track(def),n=tr.n,L=tr.L,ID=def.id,anim=[];sc.add(sky());const A=C(def.col[0]),Bc=C(def.col[1]),dark=C('#33284f'),lite=C(def.lite||(ID==='city'?'#4b4470':'#e9e6fb')),SEG=48;
  for(let a=0;a<n;a+=SEG){const z=Math.min(n,a+SEG),b=new Buf(),st=new Buf(),gl=new Buf();
