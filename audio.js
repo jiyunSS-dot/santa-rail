@@ -6,6 +6,7 @@ export const A={on(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioC
    for(let i=0;i<6;i++)A.load('sta'+i)}ac.resume()},
  /* 이번 판에 나오는 기관사의 음성만 차례로 받는다 */
  cast(ids){if(!ac)return;const L=ids.filter(k=>PACK[k]&&!want.has(k));L.forEach(k=>want.add(k));const go=()=>{const w=L.shift();if(w)fetch('vo/'+w+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>[0,1,2,...VK.map(k=>'_'+k)].forEach((k,i)=>vo[w+k]={raw:b.slice(PACK[w][i],PACK[w][i+1])})).catch(()=>want.delete(w)).then(go)};go();go()},
+ need(k){if(ac&&!want.has(k)){want.add(k);A.load(k)}},
  load(k){return fetch('vo/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ac.decodeAudioData(b)).then(b=>vo[k]=b).catch(()=>{want.delete(k)})},
  mute(m){mute=m;if(ac)out.disconnect(),m||out.connect(ac.destination)},
  /* 압축된 채로 두었다가 말하는 순간에만 푼다. 길이는 40kbps 기준으로 미리 어림한다 */
